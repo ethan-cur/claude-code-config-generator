@@ -141,7 +141,7 @@ function render(){
     out.push(block("Node.js","npm i openai",`import OpenAI from "openai";\n\nconst client = new OpenAI({ baseURL: "${O}", apiKey: "${key}" });\nconst r = await client.chat.completions.create({\n  model: "${m}",\n  messages: [{ role: "user", content: "ping" }],\n});\nconsole.log(r.choices[0].message.content);`));
     out.push(block("List models","GET /models",os==="unix"?`curl -sS ${O}/models -H "Authorization: Bearer ${key}"`:`Invoke-RestMethod -Uri "${O}/models" -Headers @{ "Authorization" = "Bearer ${key}" }`,"Without a key, a well-behaved endpoint returns HTTP 401 with a JSON error."));
   }
-  if($("preset").value.startsWith("qcode")) out.push(`<div class="note">qcode.cc note: Claude models are served only on the Anthropic path (<code>/api</code>); GPT models only on the OpenAI path (<code>/openai</code>). See the <a href="https://docs.qcode.cc/docs/getting-started/endpoints-and-api-paths">endpoint docs</a>.</div>`);
+  if($("preset").value.startsWith("qcode")) out.push(`<div class="note">qcode.cc note: Claude models are served only on the Anthropic path (<code>/api</code>); GPT models only on the OpenAI path (<code>/openai</code>); Gemini models on <code>/gemini</code> (some clients need <code>/gemini/v1beta</code>). See the <a href="https://docs.qcode.cc/docs/getting-started/endpoints-and-api-paths">endpoint docs</a>.</div>`);
   $("out").innerHTML=out.join("");
 }
 function save(){const s=new URLSearchParams();["tool","os","preset","auth","codexauth"].forEach(k=>s.set(k,$(k).value));if($("preset").value==="custom"){["anthropic","openai","codexurl"].forEach(k=>$(k).value&&s.set(k,$(k).value));}if($("model").value)s.set("model",$("model").value);history.replaceState(null,"","#"+s.toString());}
